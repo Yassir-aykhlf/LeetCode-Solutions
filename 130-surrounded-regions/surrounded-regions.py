@@ -1,26 +1,26 @@
 class Solution:
     def solve(self, board: list[list[str]]) -> None:
-        visited = set()
-        m, n = len(board), len(board[0])
-        def dfs(r, c):
+        n,m = len(board), len(board[0])
+        seen = set()
+        def mark(i, j):
             if not (
-                0 <= r < m and
-                0 <= c < n and
-                board[r][c] == "O" and
-                (r, c) not in visited
+                0 <= i < n and \
+                0 <= j < m and \
+                (i, j) not in seen and \
+                board[i][j] == "O"
             ):  return
-            visited.add((r, c))
-            dfs(r+1, c)
-            dfs(r-1, c)
-            dfs(r, c+1)
-            dfs(r, c-1)
-        for i in range(m):
-            dfs(i, 0)
-            dfs(i, n-1)
+            seen.add((i, j))
+            mark(i + 1, j)
+            mark(i - 1, j)
+            mark(i, j + 1)
+            mark(i, j - 1)
         for i in range(n):
-            dfs(0, i)
-            dfs(m-1, i)
-        for i in range(1, m - 1):
-            for j in range(1, n - 1):
-                if board[i][j] == "O" and (i, j) not in visited:
+            mark(i, 0)
+            mark(i, m-1)
+        for i in range(m):
+            mark(0, i)
+            mark(n-1, i)
+        for i in range(1, n):
+            for j in range(1, m):
+                if board[i][j] == "O" and (i, j) not in seen:
                     board[i][j] = "X"
